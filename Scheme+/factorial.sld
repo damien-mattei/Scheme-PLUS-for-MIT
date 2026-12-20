@@ -1,0 +1,40 @@
+;; Translated from Scheme+ for CHICKEN (factorial.scm) for MIT Scheme.
+;; Translated from Scheme+ for Racket (factorial.rkt) for Guile.
+
+(define-library (Scheme+ factorial)
+
+  (import
+	(except (scheme base) case cond do unless when)
+	(scheme case-lambda)
+	(scheme char)
+	(scheme complex)
+	(scheme cxr)
+	(scheme eval)
+	(scheme file)
+	(scheme inexact)
+	(scheme lazy)
+	(scheme process-context)
+	(scheme read)
+	(scheme write)
+	(Scheme+ mit-compat)
+	(rename (only (mit legacy runtime) declare) (declare mit-declare)))
+
+  (export
+	!)
+
+  (begin
+
+(mit-declare (usual-integrations
+    fxquotient fxremainder))
+
+
+  
+
+
+(define (! n)
+  (if (= n 0)
+      1
+      (* n (! (- n 1)))))
+
+  ) ; end begin
+) ; end library

@@ -1,0 +1,6 @@
+#!/bin/bash
+# The parser of Scheme+ for MIT Scheme for the sweet-expressions (SRFI 110) : sweet-infix2prefix4mit [--verbose] program+.scm > program.scm
+# It runs lib/sweet-infix2prefix4mit.com (make) with the MIT Scheme of the last make (.mit) , or the one of $MIT
+D=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+M=${MIT:-$(cat "$D/.mit" 2>/dev/null)}
+exec "${M:-mit-scheme}" --quiet --no-init-file --load "$D/mit/libraries.scm" --load "$D/lib/sweet-infix2prefix4mit.com" -- "$@" < /dev/null

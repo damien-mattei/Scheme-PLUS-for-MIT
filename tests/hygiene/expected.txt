@@ -1,0 +1,9 @@
+"imported" () (mine 1 2) 7 (mine a) 3 5 
+"private" private-of-a mine 1 2 
+"op" (700 2) (5) (1 (100 1) 2) 
+"made here" 600 600 
+"vector" #(a b (a c)) 3 (1 in 2) no 
+"redefined" 6 6 string symbol (3 8) 600 
+"syntax-case" (8 7) (3 #[compiled-procedure 12 ("list" #x10) #xbc list]) 
+"defined by a macro" mine (1 1) (1 1) 
+"redefined , of a library" b changed changed 

@@ -1,0 +1,10 @@
+;; ends with an error when this is not MIT Scheme 12.1 (called by the Makefile)
+(let ((version (get-subsystem-version-string "release")))
+  (if (string-prefix? "12.1" version)
+      (exit 0)
+      (begin
+	(display "Scheme+ needs MIT Scheme 12.1 , this is ")
+	(display version)
+	(display " : use make MIT=/path/bin/mit-scheme")
+	(newline)
+	(exit 1))))

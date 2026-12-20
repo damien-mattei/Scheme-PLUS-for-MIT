@@ -1,0 +1,9 @@
+*~
+lib/
+build/
+.mit
+*.com
+*.bin
+*.bci
+parsed_files_directory/
+output_files_directory/
