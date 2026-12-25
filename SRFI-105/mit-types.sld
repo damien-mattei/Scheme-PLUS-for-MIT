@@ -73,7 +73,8 @@
     ;;   (minus op neg) : one argument : (neg a) , else a chain
     ;;   (divide op one) : one argument : (op one a) , else a chain
     ;;   (unary op) , (binary op) , (unary-or-binary op op2)
-    ;;   (not-equal op) : two arguments , (not (op a b))
+    ;;   (not-equal op) : two arguments , (not (op a b)) ; for fx<= and fx>= too : int:<= and int:>= are up to twice as slow
+    ;;     in MIT Scheme 12.1 (measured) ; not for the flonums , because of NaN
     ;; fxmin , fxmax and fxnot are kept : the procedures of Scheme+ (mit-names.sld)
     (define typed-operations
       '((fl+ (chain flo:+ 0.0)) (fl* (chain flo:* 1.0)) (fl- (minus flo:- flo:negate)) (fl/ (divide flo:/ 1.0))
@@ -88,7 +89,7 @@
 	(fx+ (chain int:+ 0)) (fx* (chain int:* 1)) (fx- (minus int:- int:negate))
 	(fxquotient (binary int:quotient)) (fxremainder (binary int:remainder)) (fxmodulo (binary int:modulo))
 	(fxabs (unary int:abs))
-	(fx< (binary int:<)) (fx> (binary int:>)) (fx<= (binary int:<=)) (fx>= (binary int:>=))
+	(fx< (binary int:<)) (fx> (binary int:>)) (fx<= (not-equal int:>)) (fx>= (not-equal int:<))
 	(fx= (binary int:=)) (fx≠ (not-equal int:=))
 	(fx->fl (unary int:->flonum))))
 
